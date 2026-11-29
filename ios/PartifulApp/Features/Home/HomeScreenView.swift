@@ -64,11 +64,11 @@ public struct HomeScreenView: View {
                     if let data = try? await item?.loadTransferable(type: Data.self),
                        let uiImage = UIImage(data: data) {
                         if let savedName = try? ImageProcessorService.shared.saveImageToDocuments(image: uiImage) {
-                            var blank = CardDesign(title: "Thiệp từ ảnh cá nhân")
+                            var blank = CardDesign(title: "Photo Invitation")
                             blank.backgroundImagePath = savedName
                             blank.layers.append(
                                 CanvasLayer(
-                                    name: "Chữ mời",
+                                    name: "Invitation Text",
                                     type: .text,
                                     x: 0, y: -200, width: 750, height: 120,
                                     textData: TextLayerData(text: "LET'S PARTY TOGETHER", fontSize: 36, fontColorHex: "#FFFFFF")
@@ -92,7 +92,7 @@ public struct HomeScreenView: View {
                 Text("PARTIFUL")
                     .font(.system(size: 26, weight: .black, design: .rounded))
                     .foregroundStyle(AppTheme.partyGradient)
-                Text("Thiết kế thiệp & poster sự kiện")
+                Text("Party invitations & event posters")
                     .font(AppTypography.caption)
                     .foregroundColor(AppTheme.textSecondary)
             }
@@ -128,7 +128,7 @@ public struct HomeScreenView: View {
         HStack(spacing: 12) {
             // Create Blank
             Button(action: {
-                openEditorWithDesign = CardDesign(title: "Thiết kế mới")
+                openEditorWithDesign = CardDesign(title: "New Design")
             }) {
                 HStack(spacing: 10) {
                     ZStack {
@@ -140,12 +140,12 @@ public struct HomeScreenView: View {
                             .foregroundColor(AppTheme.brightViolet)
                     }
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Tạo mới")
+                        Text("Create New")
                             .font(.system(size: 15, weight: .bold))
                             .foregroundColor(.white)
                             .lineLimit(1)
                             .minimumScaleFactor(0.85)
-                        Text("Bản trống")
+                        Text("Blank")
                             .font(.system(size: 12))
                             .foregroundColor(AppTheme.textSecondary)
                             .lineLimit(1)
@@ -175,12 +175,12 @@ public struct HomeScreenView: View {
                             .foregroundColor(AppTheme.hotPink)
                     }
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Từ ảnh")
+                        Text("From Photo")
                             .font(.system(size: 15, weight: .bold))
                             .foregroundColor(.white)
                             .lineLimit(1)
                             .minimumScaleFactor(0.85)
-                        Text("Thư viện")
+                        Text("Gallery")
                             .font(.system(size: 12))
                             .foregroundColor(AppTheme.textSecondary)
                             .lineLimit(1)
@@ -228,7 +228,7 @@ public struct HomeScreenView: View {
     // MARK: - Featured Horizontal Section
     private var featuredSection: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Mẫu nổi bật")
+            Text("Featured Templates")
                 .font(AppTypography.title2)
                 .foregroundColor(.white)
                 .padding(.horizontal, 20)
@@ -248,11 +248,11 @@ public struct HomeScreenView: View {
     private var categoryGridSection: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack {
-                Text(selectedCategory == .all ? "Khám phá tất cả mẫu" : selectedCategory.rawValue)
+                Text(selectedCategory == .all ? "Explore All Templates" : selectedCategory.rawValue)
                     .font(AppTypography.title2)
                     .foregroundColor(.white)
                 Spacer()
-                Text("\(templateRepo.getTemplates(for: selectedCategory).count) mẫu")
+                Text("\(templateRepo.getTemplates(for: selectedCategory).count) templates")
                     .font(AppTypography.caption)
                     .foregroundColor(AppTheme.textSecondary)
             }

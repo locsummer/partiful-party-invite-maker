@@ -48,14 +48,14 @@ public struct ExportOptionsView: View {
                     
                     // Format Selector
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Định dạng xuất file")
+                        Text("Export File Format")
                             .font(AppTypography.caption)
                             .foregroundColor(AppTheme.textSecondary)
                         
-                        Picker("Định dạng", selection: $exportFormat) {
-                            Text("PNG (Không nén)").tag("PNG")
+                        Picker("Format", selection: $exportFormat) {
+                            Text("PNG (Lossless)").tag("PNG")
                             Text("JPG / JPEG").tag("JPG")
-                            Text("PDF (In ấn)").tag("PDF")
+                            Text("PDF (Print)").tag("PDF")
                         }
                         .pickerStyle(.segmented)
                     }
@@ -63,17 +63,17 @@ public struct ExportOptionsView: View {
                     // Resolution / Scale
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
-                            Text("Độ phân giải")
+                            Text("Resolution")
                             Spacer()
                             Text(scaleDescription)
                         }
                         .font(AppTypography.caption)
                         .foregroundColor(AppTheme.textSecondary)
                         
-                        Picker("Độ phân giải", selection: $resolutionScale) {
-                            Text("1x (Mạng xã hội)").tag(1.0)
-                            Text("2x (Sắc nét HD)").tag(2.0)
-                            Text("3x (Chất lượng in)").tag(3.0)
+                        Picker("Resolution", selection: $resolutionScale) {
+                            Text("1x (Social)").tag(1.0)
+                            Text("2x (HD Sharp)").tag(2.0)
+                            Text("3x (Print Quality)").tag(3.0)
                         }
                         .pickerStyle(.segmented)
                     }
@@ -82,7 +82,7 @@ public struct ExportOptionsView: View {
                     if exportFormat == "JPG" {
                         VStack(alignment: .leading, spacing: 6) {
                             HStack {
-                                Text("Chất lượng nén JPG")
+                                Text("JPG Compression Quality")
                                 Spacer()
                                 Text("\(Int(jpegQuality * 100))%")
                             }
@@ -97,7 +97,7 @@ public struct ExportOptionsView: View {
                     // Action Buttons
                     VStack(spacing: 12) {
                         NeonButton(
-                            title: "Lưu vào máy",
+                            title: "Save to Device",
                             icon: "square.and.arrow.down.fill",
                             gradient: AppTheme.partyGradient,
                             isLoading: isProcessing
@@ -106,7 +106,7 @@ public struct ExportOptionsView: View {
                         }
                         
                         NeonButton(
-                            title: "Mở bảng chia sẻ",
+                            title: "Open Share Sheet",
                             icon: "square.and.arrow.up",
                             gradient: LinearGradient(colors: [AppTheme.neonPurple, AppTheme.brightViolet], startPoint: .leading, endPoint: .trailing),
                             isOutlined: true,
@@ -120,17 +120,17 @@ public struct ExportOptionsView: View {
                 .padding()
             }
             .background(AppTheme.backgroundDark)
-            .navigationTitle("Xuất thiệp")
+            .navigationTitle("Export Invitation")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Đóng") { dismiss() }
+                    Button("Close") { dismiss() }
                 }
             }
             .sheet(isPresented: $showShareSheet) {
                 ActivityViewControllerRepresentable(items: shareItems)
             }
-            .alert("Thông báo", isPresented: $showSuccessAlert) {
+            .alert("Notice", isPresented: $showSuccessAlert) {
                 Button("OK", role: .cancel) {}
             } message: {
                 Text(successMessage)
@@ -142,7 +142,7 @@ public struct ExportOptionsView: View {
         switch resolutionScale {
         case 1.0: return "1080 x 1920 px"
         case 2.0: return "2160 x 3840 px (4K)"
-        default: return "3240 x 5760 px (In ấn)"
+        default: return "3240 x 5760 px (Print)"
         }
     }
     
@@ -177,13 +177,13 @@ public struct ExportOptionsView: View {
             if exportFormat == "PDF" {
                 if let image = renderBitmap(),
                    let pdfUrl = PDFExportService.shared.createPDF(from: image, title: cardDesign.title) {
-                    successMessage = "Đã xuất file PDF thành công vào thư mục Tài liệu: \(pdfUrl.lastPathComponent)"
+                    successMessage = "PDF exported successfully to Documents: \(pdfUrl.lastPathComponent)"
                     showSuccessAlert = true
                 }
             } else {
                 if let image = renderBitmap() {
                     UIImageWriteToSavedPhotosAlbum(image, nil, nil, nil)
-                    successMessage = "Đã lưu thiệp thành công vào Thư viện ảnh của bạn!"
+                    successMessage = "Invitation saved to your Photo Library!"
                     showSuccessAlert = true
                 }
             }

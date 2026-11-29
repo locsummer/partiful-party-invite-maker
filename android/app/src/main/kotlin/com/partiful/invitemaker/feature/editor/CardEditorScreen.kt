@@ -68,7 +68,7 @@ fun CardEditorScreen(
                 onRedo = { viewModel.redo() },
                 onSave = {
                     viewModel.saveProject()
-                    Toast.makeText(context, "Đã lưu bản thiết kế!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, "Design saved!", Toast.LENGTH_SHORT).show()
                 },
                 onPreview = {
                     onNavigateToPreview(design)
@@ -139,7 +139,7 @@ fun CardEditorScreen(
             ActiveToolSheet.LAYERS -> LayerManagementBottomSheet(viewModel = viewModel, onDismiss = { viewModel.closeSheet() })
             ActiveToolSheet.FILTERS -> {
                 // Quick filter adjustment
-                Toast.makeText(context, "Bộ lọc màu được áp dụng trên ảnh!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, "Color filter applied to photo!", Toast.LENGTH_SHORT).show()
                 viewModel.closeSheet()
             }
             else -> {}
@@ -216,7 +216,7 @@ private fun EditorTopBar(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    Text("Xem trước", color = Color.White, fontSize = 13.sp)
+                    Text("Preview", color = Color.White, fontSize = 13.sp)
                     Icon(Icons.Default.Visibility, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
                 }
             }
@@ -286,11 +286,11 @@ private fun EditorBottomBar(
             horizontalArrangement = Arrangement.SpaceAround,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            ToolItem(title = "Chữ", icon = Icons.Default.TextFields) { onOpenSheet(ActiveToolSheet.TEXT) }
-            ToolItem(title = "Ảnh", icon = Icons.Default.AddPhotoAlternate) { onOpenSheet(ActiveToolSheet.PHOTO_PICKER) }
+            ToolItem(title = "Text", icon = Icons.Default.TextFields) { onOpenSheet(ActiveToolSheet.TEXT) }
+            ToolItem(title = "Photo", icon = Icons.Default.AddPhotoAlternate) { onOpenSheet(ActiveToolSheet.PHOTO_PICKER) }
             ToolItem(title = "Sticker", icon = Icons.Default.AutoAwesome) { onOpenSheet(ActiveToolSheet.STICKERS) }
-            ToolItem(title = "Nền", icon = Icons.Default.Palette) { onOpenSheet(ActiveToolSheet.BACKGROUND) }
-            ToolItem(title = "Lớp", icon = Icons.Default.Layers) { onOpenSheet(ActiveToolSheet.LAYERS) }
+            ToolItem(title = "Backdrop", icon = Icons.Default.Palette) { onOpenSheet(ActiveToolSheet.BACKGROUND) }
+            ToolItem(title = "Layers", icon = Icons.Default.Layers) { onOpenSheet(ActiveToolSheet.LAYERS) }
         }
     }
 }

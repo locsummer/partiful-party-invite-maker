@@ -1,24 +1,24 @@
 # Partiful Party Invite & Poster Maker - Native Android
 
-Ứng dụng Native Android chuyên nghiệp thiết kế thiệp mời, poster tiệc với phong cách trẻ trung, hiện đại tương tự Partiful.
+A native Android application for designing party invitations and event posters with a vibrant, modern Partiful-inspired aesthetic.
 
 ---
 
-## 1. Công nghệ & Thư viện sử dụng
-- **Ngôn ngữ:** Kotlin 2.2+
-- **Giao diện:** Jetpack Compose Material 3 (100% Declarative UI)
-- **Kiến trúc:** MVVM (Model - View - ViewModel) + Repository Pattern + Clean Architecture
-- **Xử lý đồ họa:** Android `Canvas`, `Paint`, `ColorMatrixColorFilter`, `Bitmap`
-- **Chọn ảnh:** Android Photo Picker (`ActivityResultContracts.PickVisualMedia`)
-- **Xuất PDF in ấn:** `android.graphics.pdf.PdfDocument`
-- **Tích hợp Lịch & Lời nhắc:** `CalendarContract.Events`, `Intent.ACTION_INSERT` an toàn không cần quyền nguy hiểm
-- **Chia sẻ:** Android Sharesheet (`Intent.ACTION_SEND` kết hợp `FileProvider`)
-- **Lưu trữ cục bộ:** `Internal Storage`, JSON serialization, `SharedPreferences`
+## 1. Tech Stack & Libraries
+- **Language:** Kotlin 2.2+
+- **UI Framework:** Jetpack Compose Material 3 (100% Declarative UI)
+- **Architecture:** MVVM (Model - View - ViewModel) + Repository Pattern + Clean Architecture
+- **Graphics Engine:** Android `Canvas`, `Paint`, `ColorMatrixColorFilter`, `Bitmap`
+- **Photo Picker:** Android Photo Picker (`ActivityResultContracts.PickVisualMedia`)
+- **Print PDF Export:** `android.graphics.pdf.PdfDocument`
+- **Calendar & Reminders:** `CalendarContract.Events`, `Intent.ACTION_INSERT` (privacy-safe without dangerous runtime permissions)
+- **Sharing:** Android Sharesheet (`Intent.ACTION_SEND` with `FileProvider`)
+- **Local Storage:** `Internal Storage`, JSON serialization, `SharedPreferences`
 - **Build System:** Gradle 9.1 + Android Gradle Plugin 9.0+
 
 ---
 
-## 2. Cấu trúc thư mục (Folder Structure)
+## 2. Folder Structure
 
 ```
 android/
@@ -26,19 +26,19 @@ android/
 │   ├── build.gradle.kts
 │   └── src/
 │       ├── main/
-│       │   ├── AndroidManifest.xml          # Khai báo permissions và FileProvider
+│       │   ├── AndroidManifest.xml          # Permissions and FileProvider declarations
 │       │   ├── res/                         # Values, xml, icons, file_paths.xml
 │       │   └── kotlin/com/partiful/invitemaker/
 │       │       ├── MainActivity.kt          # Single Activity entry point
-│       │       ├── Navigation.kt            # Trình điều hướng ScreenState
+│       │       ├── Navigation.kt            # ScreenState navigation controller
 │       │       ├── core/
-│       │       │   ├── designsystem/        # Color, Theme, Components (NeonButton, GlassCard)
+│       │       │   ├── designsystem/        # Colors, Theme, Components (NeonButton, GlassCard)
 │       │       │   └── canvas/              # CanvasRendererView, OffscreenCardRenderer, HistoryManager
 │       │       ├── domain/model/            # CardDesign, CanvasLayer, LayerType, PartyEvent, Template
 │       │       ├── data/
-│       │       │   ├── repository/          # TemplateRepository (11 danh mục mẫu thiệp)
+│       │       │   ├── repository/          # TemplateRepository (11 template categories)
 │       │       │   └── service/             # CalendarService, PdfExportService, ImageProcessor, DraftStorage, ShareService
-│       │       └── feature/                 # 18 Màn hình chức năng
+│       │       └── feature/                 # 18 Feature Screens
 │       │           ├── splash/              # SplashScreen.kt
 │       │           ├── onboarding/          # OnboardingScreen.kt
 │       │           ├── home/                # HomeScreen.kt
@@ -60,29 +60,29 @@ android/
 
 ---
 
-## 3. Hướng dẫn Build & Chạy dự án (Android Studio & CLI)
+## 3. Build & Run Instructions (Android Studio & CLI)
 
-### Yêu cầu hệ thống:
-- JDK 17 hoặc JDK 21.
-- Android SDK với API 34, 35 hoặc 36.
-- Android Studio Ladybug / Koala hoặc chạy trực tiếp bằng dòng lệnh qua `gradlew`.
+### System Requirements:
+- JDK 17 or JDK 21.
+- Android SDK with API 34, 35, or 36.
+- Android Studio Ladybug / Koala, or build directly via CLI using `gradlew`.
 
-### Chạy kiểm thử Unit Tests:
+### Run Unit Tests:
 ```powershell
 cd android
 .\gradlew.bat testDebugUnitTest
 ```
 
-### Build file APK Debug:
+### Build Debug APK:
 ```powershell
 cd android
 .\gradlew.bat assembleDebug
 ```
-File APK đầu ra nằm tại: `android/app/build/outputs/apk/debug/app-debug.apk`
+Output APK location: `android/app/build/outputs/apk/debug/app-debug.apk`
 
-### Build file APK Release / AAB:
+### Build Release AAB:
 ```powershell
 cd android
 .\gradlew.bat bundleRelease
 ```
-File AAB đầu ra nằm tại: `android/app/build/outputs/bundle/release/app-release.aab`
+Output AAB location: `android/app/build/outputs/bundle/release/app-release.aab`

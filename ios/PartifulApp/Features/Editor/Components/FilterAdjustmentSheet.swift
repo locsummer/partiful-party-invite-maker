@@ -19,7 +19,7 @@ public struct FilterAdjustmentSheet: View {
                 VStack(spacing: 24) {
                     // Preset Badges
                     VStack(alignment: .leading, spacing: 10) {
-                        Text("Bộ lọc phong cách")
+                        Text("Style Presets")
                             .font(AppTypography.caption)
                             .foregroundColor(AppTheme.textSecondary)
                         
@@ -44,14 +44,14 @@ public struct FilterAdjustmentSheet: View {
                     Divider().background(AppTheme.surfaceBorder)
                     
                     // Sliders
-                    sliderRow(title: "Độ sáng (Brightness)", value: $brightness, range: -0.5...0.5, step: 0.05, tint: AppTheme.amberGlow)
-                    sliderRow(title: "Độ tương phản (Contrast)", value: $contrast, range: 0.5...2.0, step: 0.05, tint: AppTheme.sunsetCoral)
-                    sliderRow(title: "Độ bão hòa (Saturation)", value: $saturation, range: 0.0...2.0, step: 0.05, tint: AppTheme.hotPink)
-                    sliderRow(title: "Độ mờ nền (Blur)", value: $blurRadius, range: 0.0...10.0, step: 0.5, tint: AppTheme.cyanVibe)
-                    sliderRow(title: "Hiệu ứng viền tối (Vignette)", value: $vignette, range: 0.0...1.0, step: 0.05, tint: AppTheme.neonPurple)
+                    sliderRow(title: "Brightness", value: $brightness, range: -0.5...0.5, step: 0.05, tint: AppTheme.amberGlow)
+                    sliderRow(title: "Contrast", value: $contrast, range: 0.5...2.0, step: 0.05, tint: AppTheme.sunsetCoral)
+                    sliderRow(title: "Saturation", value: $saturation, range: 0.0...2.0, step: 0.05, tint: AppTheme.hotPink)
+                    sliderRow(title: "Blur", value: $blurRadius, range: 0.0...10.0, step: 0.5, tint: AppTheme.cyanVibe)
+                    sliderRow(title: "Vignette", value: $vignette, range: 0.0...1.0, step: 0.05, tint: AppTheme.neonPurple)
                     
                     // Reset Button
-                    Button("Đặt lại mặc định") {
+                    Button("Reset to Default") {
                         resetToDefault()
                     }
                     .foregroundColor(.red)
@@ -60,14 +60,14 @@ public struct FilterAdjustmentSheet: View {
                 .padding()
             }
             .background(AppTheme.backgroundDark)
-            .navigationTitle("Bộ lọc & Hiệu ứng")
+            .navigationTitle("Filters & Effects")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Đóng") { dismiss() }
+                    Button("Close") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Lưu") {
+                    Button("Save") {
                         saveFilter()
                         dismiss()
                     }

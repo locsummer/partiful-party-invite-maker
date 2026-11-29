@@ -298,7 +298,7 @@ class DraftStorageService(private val context: Context) {
 
             CardDesign(
                 id = json.getString("id"),
-                title = json.optString("title", "Thiệp mời mới"),
+                title = json.optString("title", "New Invitation"),
                 canvasWidth = json.optDouble("canvasWidth", 1080.0).toFloat(),
                 canvasHeight = json.optDouble("canvasHeight", 1920.0).toFloat(),
                 backgroundColorHex = json.optString("backgroundColorHex", "#0F0E17"),

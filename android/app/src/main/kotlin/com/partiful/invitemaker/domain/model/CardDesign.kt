@@ -6,7 +6,7 @@ import java.util.UUID
 @Serializable
 data class CardDesign(
     val id: String = UUID.randomUUID().toString(),
-    val title: String = "Thiệp mời mới",
+    val title: String = "New Invitation",
     val canvasWidth: Float = 1080f,
     val canvasHeight: Float = 1920f,
     val backgroundColorHex: String = "#0F0E17",

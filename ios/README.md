@@ -1,69 +1,69 @@
 # Partiful Party Invite & Poster Maker - Native iOS
 
-Ứng dụng Native iOS chuyên nghiệp thiết kế thiệp mời, poster tiệc với phong cách trẻ trung, hiện đại tương tự Partiful.
+A native iOS application for designing party invitations and event posters with a vibrant, modern Partiful-inspired aesthetic.
 
 ---
 
-## 1. Công nghệ & Thư viện sử dụng
-- **Ngôn ngữ:** Swift 5.9+ / Swift 6
-- **Giao diện:** SwiftUI (Declarative UI, Dark mode velvet first)
-- **Kiến trúc:** MVVM (Model - View - ViewModel) + Repository Pattern + Clean Architecture
-- **Xử lý ảnh & Bộ lọc:** Core Graphics, Core Image (`CIFilter`, `CIColorControls`, `CIGaussianBlur`, `CIVignette`), `UIGraphicsImageRenderer`
-- **Chọn ảnh:** `PhotosUI` (`PhotosPicker`, `PhotosPickerItem`)
-- **Xuất PDF in ấn:** `PDFKit`, `UIGraphicsPDFRenderer`
-- **Tích hợp Lịch & Lời nhắc:** `EventKit` (`EKEventStore`, `EKEvent`, `EKReminder`)
-- **Chia sẻ:** `UIActivityViewController`, `ShareLink`
-- **Lưu trữ cục bộ:** `FileManager` (Documents directory), JSON Codable serialization, `UserDefaults`
-- **Quản lý phiên bản:** Swift Package Manager (SPM)
+## 1. Tech Stack & Frameworks
+- **Language:** Swift 5.9+ / Swift 6
+- **UI Framework:** SwiftUI (Declarative UI, Dark Velvet Mode first)
+- **Architecture:** MVVM (Model - View - ViewModel) + Repository Pattern + Clean Architecture
+- **Image Processing & Filters:** Core Graphics, Core Image (`CIFilter`, `CIColorControls`, `CIGaussianBlur`, `CIVignette`), `UIGraphicsImageRenderer`
+- **Photo Picker:** `PhotosUI` (`PhotosPicker`, `PhotosPickerItem`)
+- **Print PDF Export:** `PDFKit`, `UIGraphicsPDFRenderer`
+- **Calendar & Reminders:** `EventKit` (`EKEventStore`, `EKEvent`, `EKReminder`)
+- **Sharing:** `UIActivityViewController`, `ShareLink`
+- **Local Storage:** `FileManager` (Documents directory), JSON `Codable` serialization, `UserDefaults`
+- **Package Management:** Swift Package Manager (SPM)
 
 ---
 
-## 2. Cấu trúc thư mục (Folder Structure)
+## 2. Folder Structure
 
 ```
 ios/
-├── Package.swift                     # Khai báo Swift Package Manager
+├── Package.swift                     # Swift Package Manager manifest
 ├── PartifulApp/
 │   ├── App/
-│   │   ├── PartifulApp.swift        # @main App entrypoint
-│   │   └── ContentView.swift        # Quản lý luồng Splash -> Onboarding -> Home
+│   │   ├── PartifulApp.swift        # @main App entry point
+│   │   └── ContentView.swift        # Splash -> Onboarding -> Home flow controller
 │   ├── Core/
-│   │   ├── DesignSystem/            # Hệ thống màu neon, typography, UI components
+│   │   ├── DesignSystem/            # Neon color palette, typography, UI components
 │   │   │   ├── ColorPalette.swift
 │   │   │   ├── Typography.swift
 │   │   │   └── Components/
 │   │   │       ├── NeonButton.swift
 │   │   │       └── GlassCard.swift
-│   │   └── CanvasEngine/            # Trình dựng Canvas đa lớp, Memento Undo/Redo
+│   │   └── CanvasEngine/            # Multi-layer Canvas renderer, Memento Undo/Redo
 │   │       ├── CanvasRenderer.swift
 │   │       └── HistoryManager.swift
-│   ├── Models/                      # Thực thể dữ liệu: Layer, CardDesign, Event, Template
+│   ├── Models/                      # Data entities: Layer, CardDesign, Event, Template
 │   │   ├── CanvasLayer.swift
 │   │   ├── CardDesign.swift
 │   │   ├── LayerType.swift
 │   │   ├── PartyEvent.swift
 │   │   ├── Template.swift
 │   │   └── TemplateCategory.swift
-│   ├── Services/                    # Core Services độc lập
-│   │   ├── CalendarService.swift    # Tích hợp Apple Calendar & Reminders qua EventKit
-│   │   ├── DraftStorageService.swift# Lưu trữ bản nháp & dự án offline
-│   │   ├── ImageProcessorService.swift # Áp dụng bộ lọc CoreImage, lưu ảnh
-│   │   └── PDFExportService.swift   # Xuất tài liệu PDF in ấn 300 DPI
+│   ├── Services/                    # Standalone Core Services
+│   │   ├── CalendarService.swift    # Apple Calendar & Reminders integration via EventKit
+│   │   ├── DraftStorageService.swift# Offline draft & project persistence
+│   │   ├── ImageProcessorService.swift # CoreImage filters and image storage
+│   │   └── PDFExportService.swift   # 300 DPI print-ready PDF export
 │   ├── Repositories/
-│   │   └── TemplateRepository.swift # 11 danh mục mẫu thiệp định sẵn
-│   ├── Features/                    # 18 Màn hình chức năng
-│   │   ├── Splash/                  # Màn hình Splash động
-│   │   ├── Onboarding/              # 3 màn hình Onboarding
-│   │   ├── Home/                    # Màn hình chính, danh mục, mẫu nổi bật
-│   │   ├── Templates/               # Chi tiết mẫu thiệp
-│   │   ├── Editor/                  # Trình chỉnh sửa thiệp đa lớp (Canvas, Text, Sticker, Filter, Layer)
-│   │   ├── Preview/                 # Màn hình xem trước thiệp sạch
-│   │   ├── Export/                  # Màn hình xuất PNG/JPG/PDF, chia sẻ
-│   │   ├── Calendar/                # Màn hình nhập sự kiện & xác nhận lịch
-│   │   ├── Projects/                # Quản lý các bản thiết kế đã lưu
-│   │   └── Settings/                # Cài đặt ứng dụng
+│   │   └── TemplateRepository.swift # 11 preset invitation template categories
+│   ├── Features/                    # 18 Feature Screens
+│   │   ├── Splash/                  # Animated Splash screen
+│   │   ├── Onboarding/              # 3-slide Onboarding flow
+│   │   ├── Home/                    # Home screen, categories, featured templates
+│   │   ├── Templates/               # Template detail preview
+│   │   ├── Editor/                  # Multi-layer Card Editor (Canvas, Text, Sticker, Filter, Layer)
+│   │   ├── Preview/                 # Clean invitation preview screen
+│   │   ├── Export/                  # PNG/JPG/PDF export and share options
+│   │   ├── Calendar/                # Event details form & calendar confirmation
+│   │   ├── Projects/                # Saved designs manager
+│   │   └── Settings/                # App settings
 │   └── Resources/
-│       └── Info.plist               # Khai báo quyền Lịch, Ảnh, Máy ảnh
+│       └── Info.plist               # Calendar, Photos, and Camera permission descriptions
 └── PartifulAppTests/                # XCTest Unit Tests
     ├── CardDesignTests.swift
     └── HistoryManagerTests.swift
@@ -71,21 +71,21 @@ ios/
 
 ---
 
-## 3. Hướng dẫn cài đặt & Chạy dự án (macOS & Xcode)
+## 3. Setup & Run Instructions (macOS & Xcode)
 
-### Yêu cầu hệ thống:
-- macOS Sonoma 14.0 trở lên.
-- Xcode 15.0 trở lên.
-- Thiết bị iOS 17.0+ hoặc iOS Simulator.
+### System Requirements:
+- macOS Sonoma 14.0 or later.
+- Xcode 15.0 or later.
+- iOS 17.0+ device or iOS Simulator.
 
-### Các bước mở và chạy dự án:
-1. Mở thư mục `ios` bằng Xcode:
+### Steps to Open & Run:
+1. Open the `ios` folder in Xcode:
    ```bash
    cd ios
    open Package.swift
    ```
-   *Hoặc trong Xcode: Chọn `File` -> `Open...` -> Chọn thư mục `ios`.*
-2. Xcode sẽ tự động phân giải cấu trúc Package và nạp target `PartifulApp`.
-3. Chọn thiết bị chạy (Ví dụ: `iPhone 15 Pro` hoặc `iPhone 16 Simulator`).
-4. Nhấn `Cmd + R` để Build & Run.
-5. Để chạy bộ kiểm thử Unit Tests: Nhấn `Cmd + U`.
+   *Or in Xcode: choose `File` -> `Open...` -> select the `ios` directory (or `PartifulApp.xcodeproj`).*
+2. Xcode will automatically resolve the package structure and load the `PartifulApp` target.
+3. Choose a destination device (e.g., `iPhone 15 Pro` or `iPhone 16 Simulator`).
+4. Press `Cmd + R` to Build & Run.
+5. To run Unit Tests: press `Cmd + U`.

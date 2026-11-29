@@ -39,18 +39,18 @@ data class AndroidOnboardingSlide(
 fun OnboardingScreen(onComplete: () -> Unit) {
     val slides = listOf(
         AndroidOnboardingSlide(
-            title = "Thiết kế thiệp tiệc\nđẳng cấp & độc đáo",
-            description = "Hơn 11 danh mục mẫu thiệp sinh nhật, đám cưới, lễ hội, âm nhạc và ngoài trời được thiết kế sẵn theo chuẩn visual Partiful hiện đại.",
+            title = "Design Party Invites\nBold & Unique",
+            description = "Over 11 curated categories for birthdays, weddings, holidays, music, and outdoor parties styled with modern Partiful aesthetics.",
             icon = Icons.Default.AutoAwesome
         ),
         AndroidOnboardingSlide(
-            title = "Trình chỉnh sửa\nđa lớp chuyên nghiệp",
-            description = "Thêm ảnh cá nhân, chỉnh sửa typography với hiệu ứng neon glow, sticker sôi động và bộ lọc màu nghệ thuật trực tiếp trên điện thoại.",
+            title = "Professional\nMulti-Layer Editor",
+            description = "Add personal photos, style typography with neon glow effects, vibrant stickers, and artistic color filters right on your phone.",
             icon = Icons.Default.Layers
         ),
         AndroidOnboardingSlide(
-            title = "Xuất file sắc nét &\nĐồng bộ Lịch 1 chạm",
-            description = "Xuất ảnh PNG, JPG chất lượng cao hoặc file PDF in ấn. Chia sẻ nhanh qua Zalo, Messenger và lưu trực tiếp sự kiện vào Lịch Android.",
+            title = "Crisp Exports &\n1-Tap Calendar Sync",
+            description = "Export high-resolution PNG, JPG, or print-ready PDF files. Share instantly via social apps and save events directly to Android Calendar.",
             icon = Icons.Default.EventNote
         )
     )
@@ -69,7 +69,7 @@ fun OnboardingScreen(onComplete: () -> Unit) {
                 horizontalArrangement = Arrangement.End
             ) {
                 TextButton(onClick = onComplete) {
-                    Text("Bỏ qua", color = AppThemeColors.TextSecondary)
+                    Text("Skip", color = AppThemeColors.TextSecondary)
                 }
             }
         }
@@ -151,7 +151,7 @@ fun OnboardingScreen(onComplete: () -> Unit) {
                 }
 
                 NeonButton(
-                    title = if (pagerState.currentPage == slides.size - 1) "Bắt đầu sáng tạo" else "Tiếp theo",
+                    title = if (pagerState.currentPage == slides.size - 1) "Start Creating" else "Next",
                     icon = if (pagerState.currentPage == slides.size - 1) Icons.Default.AutoAwesome else Icons.Default.ArrowForward,
                     gradient = AppThemeColors.PartyGradient,
                     onButtonClick = {

@@ -10,13 +10,13 @@ public enum CalendarError: LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .permissionDenied:
-            return "Quyền truy cập Lịch hoặc Lời nhắc đã bị từ chối. Vui lòng cấp quyền trong Cài đặt."
+            return "Calendar or Reminders access was denied. Please grant permission in Settings."
         case .permissionRestricted:
-            return "Quyền truy cập Lịch bị giới hạn trên thiết bị này."
+            return "Calendar access is restricted on this device."
         case .calendarNotFound:
-            return "Không tìm thấy ứng dụng Lịch mặc định."
+            return "Default Calendar app not found."
         case .failedToSave(let reason):
-            return "Không thể lưu sự kiện: \(reason)"
+            return "Unable to save event: \(reason)"
         }
     }
 }
@@ -109,7 +109,7 @@ public final class CalendarService: CalendarServiceProtocol {
         
         let ekReminder = EKReminder(eventStore: eventStore)
         ekReminder.title = "🎉 " + partyEvent.title
-        ekReminder.notes = "Địa điểm: \(partyEvent.location)\n\(partyEvent.eventDescription)"
+        ekReminder.notes = "Location: \(partyEvent.location)\n\(partyEvent.eventDescription)"
         ekReminder.calendar = eventStore.defaultCalendarForNewReminders()
         
         let calendar = Calendar.current

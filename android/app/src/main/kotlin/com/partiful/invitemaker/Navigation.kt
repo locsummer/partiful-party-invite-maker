@@ -66,7 +66,7 @@ fun MainNavigation() {
             is ScreenState.Home -> {
                 HomeScreen(
                     onCreateBlank = {
-                        navigateTo(ScreenState.Editor(CardDesign(title = "Thiết kế mới")))
+                        navigateTo(ScreenState.Editor(CardDesign(title = "New Design")))
                     },
                     onCreateFromPhoto = { design ->
                         navigateTo(ScreenState.Editor(design))

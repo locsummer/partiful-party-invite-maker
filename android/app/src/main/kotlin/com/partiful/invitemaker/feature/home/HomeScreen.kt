@@ -58,11 +58,11 @@ fun HomeScreen(
         if (uri != null) {
             val savedName = imageProcessor.saveImageToInternal(uri)
             val newDesign = CardDesign(
-                title = "Thiệp từ ảnh cá nhân",
+                title = "Photo Invitation",
                 backgroundImagePath = savedName,
                 layers = listOf(
                     CanvasLayer(
-                        name = "Lời mời",
+                        name = "Invitation",
                         type = LayerType.TEXT,
                         x = 0f, y = -200f, width = 750f, height = 120f,
                         textData = TextLayerData(text = "LET'S PARTY TOGETHER", fontSize = 36f, fontColorHex = "#FFFFFF")
@@ -102,7 +102,7 @@ fun HomeScreen(
                         letterSpacing = 2.sp
                     )
                     Text(
-                        text = "Thiết kế thiệp & poster sự kiện",
+                        text = "Party invitations & event posters",
                         fontSize = 12.sp,
                         color = AppThemeColors.TextSecondary
                     )
@@ -154,8 +154,8 @@ fun HomeScreen(
                             Icon(Icons.Default.Add, contentDescription = null, tint = AppThemeColors.BrightViolet)
                         }
                         Column {
-                            Text("Tạo mới", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                            Text("Trống", color = AppThemeColors.TextSecondary, fontSize = 12.sp)
+                            Text("Create New", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                            Text("Blank", color = AppThemeColors.TextSecondary, fontSize = 12.sp)
                         }
                     }
                 }
@@ -187,8 +187,8 @@ fun HomeScreen(
                             Icon(Icons.Default.Image, contentDescription = null, tint = AppThemeColors.HotPink)
                         }
                         Column {
-                            Text("Từ ảnh", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                            Text("Thư viện", color = AppThemeColors.TextSecondary, fontSize = 12.sp)
+                            Text("From Photo", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                            Text("Gallery", color = AppThemeColors.TextSecondary, fontSize = 12.sp)
                         }
                     }
                 }
@@ -220,7 +220,7 @@ fun HomeScreen(
             // Featured Carousel
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(
-                    text = "Mẫu nổi bật",
+                    text = "Featured Templates",
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color.White,
@@ -252,13 +252,13 @@ fun HomeScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = if (selectedCategory == TemplateCategory.ALL) "Tất cả mẫu thiết kế" else selectedCategory.displayName,
+                        text = if (selectedCategory == TemplateCategory.ALL) "All Templates" else selectedCategory.displayName,
                         fontSize = 20.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color.White
                     )
                     Text(
-                        text = "${TemplateRepository.getTemplates(selectedCategory).size} mẫu",
+                        text = "${TemplateRepository.getTemplates(selectedCategory).size} templates",
                         color = AppThemeColors.TextSecondary,
                         fontSize = 12.sp
                     )

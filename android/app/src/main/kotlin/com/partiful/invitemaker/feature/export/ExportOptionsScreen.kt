@@ -54,7 +54,7 @@ fun ExportOptionsScreen(
         containerColor = AppThemeColors.BackgroundDark,
         topBar = {
             TopAppBar(
-                title = { Text("Xuất & Chia sẻ thiệp", color = Color.White) },
+                title = { Text("Export & Share Invitation", color = Color.White) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White)
@@ -89,7 +89,7 @@ fun ExportOptionsScreen(
             }
 
             // Format Selection
-            Text("Định dạng file xuất", color = AppThemeColors.TextSecondary, fontSize = 13.sp)
+            Text("Export File Format", color = AppThemeColors.TextSecondary, fontSize = 13.sp)
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -110,15 +110,15 @@ fun ExportOptionsScreen(
             }
 
             // Resolution Scale
-            Text("Độ phân giải", color = AppThemeColors.TextSecondary, fontSize = 13.sp)
+            Text("Resolution", color = AppThemeColors.TextSecondary, fontSize = 13.sp)
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 listOf(
-                    1.0f to "1x (Chuẩn)",
-                    2.0f to "2x (HD Sắc nét)",
-                    3.0f to "3x (In ấn)"
+                    1.0f to "1x (Standard)",
+                    2.0f to "2x (HD Sharp)",
+                    3.0f to "3x (Print)"
                 ).forEach { (scale, label) ->
                     FilterChip(
                         selected = resolutionScale == scale,
@@ -136,7 +136,7 @@ fun ExportOptionsScreen(
 
             // Action Buttons
             NeonButton(
-                title = "Lưu file vào máy",
+                title = "Save to Device",
                 icon = Icons.Default.FileDownload,
                 gradient = AppThemeColors.PartyGradient,
                 isLoading = isProcessing,
@@ -152,7 +152,7 @@ fun ExportOptionsScreen(
                             }
                             isProcessing = false
                             if (pdfFile != null) {
-                                Toast.makeText(context, "Đã xuất PDF thành công: ${pdfFile.name}", Toast.LENGTH_LONG).show()
+                                Toast.makeText(context, "PDF exported successfully: ${pdfFile.name}", Toast.LENGTH_LONG).show()
                             }
                         } else {
                             val compressFormat = if (exportFormat == "PNG") Bitmap.CompressFormat.PNG else Bitmap.CompressFormat.JPEG
@@ -162,7 +162,7 @@ fun ExportOptionsScreen(
                             }
                             isProcessing = false
                             if (savedFile != null) {
-                                Toast.makeText(context, "Đã lưu thiệp thành công vào bộ nhớ!", Toast.LENGTH_LONG).show()
+                                Toast.makeText(context, "Invitation saved to storage successfully!", Toast.LENGTH_LONG).show()
                             }
                         }
                     }
@@ -171,7 +171,7 @@ fun ExportOptionsScreen(
             )
 
             NeonButton(
-                title = "Mở bảng chia sẻ (Sharesheet)",
+                title = "Open Share Sheet",
                 icon = Icons.Default.Share,
                 gradient = AppThemeColors.PartyGradient,
                 isOutlined = true,

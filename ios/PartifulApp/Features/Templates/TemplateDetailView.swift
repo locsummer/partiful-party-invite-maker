@@ -50,7 +50,7 @@ public struct TemplateDetailView: View {
                     Spacer()
                     
                     NeonButton(
-                        title: "Dùng mẫu này ngay",
+                        title: "Use This Template",
                         icon: "paintbrush.fill",
                         gradient: AppTheme.partyGradient
                     ) {
@@ -60,11 +60,11 @@ public struct TemplateDetailView: View {
                     .padding(.bottom, 24)
                 }
             }
-            .navigationTitle("Chi tiết mẫu thiệp")
+            .navigationTitle("Template Details")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Đóng") { dismiss() }
+                    Button("Close") { dismiss() }
                 }
             }
         }

@@ -21,19 +21,19 @@
     <key>LSRequiresIPhoneOS</key>
     <true/>
     <key>NSPhotoLibraryUsageDescription</key>
-    <string>Partiful cần truy cập thư viện ảnh để bạn có thể thêm hình ảnh vào thiệp mời của mình.</string>
+    <string>Partiful needs access to your Photo Library so you can add photos to your invitations.</string>
     <key>NSPhotoLibraryAddUsageDescription</key>
-    <string>Partiful cần quyền lưu thiệp mời tiệc đã thiết kế vào thư viện ảnh của bạn.</string>
+    <string>Partiful needs permission to save your designed party invitations to your Photo Library.</string>
     <key>NSCameraUsageDescription</key>
-    <string>Partiful cần quyền sử dụng máy ảnh để chụp ảnh kỷ niệm gắn vào thiệp mời.</string>
+    <string>Partiful needs camera access to take photos for your party invitations.</string>
     <key>NSCalendarsUsageDescription</key>
-    <string>Partiful cần quyền truy cập Lịch để lên lịch sự kiện tiệc vào Apple Calendar.</string>
+    <string>Partiful needs Calendar access to schedule party events in Apple Calendar.</string>
     <key>NSCalendarsFullAccessUsageDescription</key>
-    <string>Partiful cần toàn quyền truy cập Lịch để lưu và quản lý ngày giờ sự kiện bữa tiệc của bạn.</string>
+    <string>Partiful needs full Calendar access to save and manage your party event dates and times.</string>
     <key>NSRemindersUsageDescription</key>
-    <string>Partiful cần quyền truy cập Lời nhắc để thông báo trước giờ tiệc diễn ra.</string>
+    <string>Partiful needs Reminders access to notify you before your party starts.</string>
     <key>NSRemindersFullAccessUsageDescription</key>
-    <string>Partiful cần toàn quyền truy cập Lời nhắc để tạo lịch thông báo tiệc.</string>
+    <string>Partiful needs full Reminders access to create party event reminders.</string>
     <key>UIRequiredDeviceCapabilities</key>
     <array>
         <string>arm64</string>

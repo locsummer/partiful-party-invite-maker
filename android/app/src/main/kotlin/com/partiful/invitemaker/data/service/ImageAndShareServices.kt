@@ -46,7 +46,7 @@ class ImageProcessorService(private val context: Context) {
 
 class ShareService(private val context: Context) {
 
-    fun shareFile(file: File, mimeType: String, title: String = "Chia sẻ thiệp mời Partiful") {
+    fun shareFile(file: File, mimeType: String, title: String = "Share Partiful Invitation") {
         try {
             val contentUri = FileProvider.getUriForFile(
                 context,
@@ -58,7 +58,7 @@ class ShareService(private val context: Context) {
                 type = mimeType
                 putExtra(Intent.EXTRA_STREAM, contentUri)
                 putExtra(Intent.EXTRA_SUBJECT, title)
-                putExtra(Intent.EXTRA_TEXT, "Tham gia bữa tiệc cùng tôi nhé! 🎉\n(Thiết kế bằng Partiful)")
+                putExtra(Intent.EXTRA_TEXT, "Join me at the party! 🎉\n(Designed with Partiful)")
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
 

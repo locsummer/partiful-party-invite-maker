@@ -17,7 +17,7 @@ public struct LayerManagementSheet: View {
                             Text(layer.name)
                                 .font(AppTypography.bodyBold)
                                 .foregroundColor(.white)
-                            Text("Thứ tự Z: \(layer.zIndex)")
+                            Text("Z-Order: \(layer.zIndex)")
                                 .font(AppTypography.caption)
                                 .foregroundColor(AppTheme.textSecondary)
                         }
@@ -63,11 +63,11 @@ public struct LayerManagementSheet: View {
             .listStyle(.insetGrouped)
             .background(AppTheme.backgroundDark)
             .scrollContentBackground(.hidden)
-            .navigationTitle("Quản lý các lớp (Layers)")
+            .navigationTitle("Manage Layers")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Xong") { dismiss() }
+                    Button("Done") { dismiss() }
                 }
             }
         }

@@ -77,7 +77,7 @@ fun TextEditorBottomSheet(
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
             Text(
-                text = "Chỉnh sửa văn bản",
+                text = "Edit Text",
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color.White
@@ -87,7 +87,7 @@ fun TextEditorBottomSheet(
             OutlinedTextField(
                 value = textContent,
                 onValueChange = { textContent = it },
-                label = { Text("Nội dung thiệp") },
+                label = { Text("Invitation Text") },
                 modifier = Modifier.fillMaxWidth(),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedTextColor = Color.White,
@@ -98,7 +98,7 @@ fun TextEditorBottomSheet(
             )
 
             // Presets
-            Text("Mẫu câu có sẵn", color = AppThemeColors.TextSecondary, fontSize = 13.sp)
+            Text("Preset Phrases", color = AppThemeColors.TextSecondary, fontSize = 13.sp)
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(presets) { preset ->
                     Box(
@@ -114,7 +114,7 @@ fun TextEditorBottomSheet(
             }
 
             // Colors
-            Text("Màu chữ", color = AppThemeColors.TextSecondary, fontSize = 13.sp)
+            Text("Text Color", color = AppThemeColors.TextSecondary, fontSize = 13.sp)
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 colorPalette.forEach { hex ->
                     val color = AppThemeColors.parseHex(hex)
@@ -138,7 +138,7 @@ fun TextEditorBottomSheet(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text("Cỡ chữ", color = AppThemeColors.TextSecondary, fontSize = 13.sp)
+                Text("Font Size", color = AppThemeColors.TextSecondary, fontSize = 13.sp)
                 Text("${fontSize.toInt()} pt", color = Color.White, fontSize = 13.sp)
             }
             Slider(
@@ -205,7 +205,7 @@ fun TextEditorBottomSheet(
 
             // Apply Button
             NeonButton(
-                title = "Áp dụng",
+                title = "Apply",
                 icon = Icons.Default.Check,
                 onButtonClick = {
                     val updated = (currentLayer?.textData ?: TextLayerData()).copy(
@@ -234,27 +234,27 @@ fun StickerPickerBottomSheet(
     viewModel: CardEditorViewModel,
     onDismiss: () -> Unit
 ) {
-    var selectedCategory by remember { mutableStateOf("Tất cả") }
-    val categories = listOf("Tất cả", "Sinh nhật", "Tiệc & Rượu", "Âm nhạc", "Tình yêu", "Lễ hội")
+    var selectedCategory by remember { mutableStateOf("All") }
+    val categories = listOf("All", "Birthday", "Party & Drinks", "Music", "Love", "Festive")
 
     val stickers = listOf(
-        AndroidStickerItem("Bánh kem", "cake", "Sinh nhật"),
-        AndroidStickerItem("Bóng bay", "balloon", "Sinh nhật"),
-        AndroidStickerItem("Hộp quà", "gift", "Sinh nhật"),
-        AndroidStickerItem("Vương miện", "crown", "Sinh nhật"),
-        AndroidStickerItem("Ly rượu", "wine", "Tiệc & Rượu"),
-        AndroidStickerItem("Pháo hoa", "sparkle", "Tiệc & Rượu"),
-        AndroidStickerItem("Lửa trại", "flame", "Tiệc & Rượu"),
-        AndroidStickerItem("Nốt nhạc", "music", "Âm nhạc"),
-        AndroidStickerItem("Tai nghe", "headphones", "Âm nhạc"),
-        AndroidStickerItem("Trái tim", "heart", "Tình yêu"),
-        AndroidStickerItem("Ngôi sao", "star", "Tình yêu"),
-        AndroidStickerItem("Mặt trời", "sun", "Tình yêu"),
-        AndroidStickerItem("Mặt trăng", "moon", "Tình yêu"),
-        AndroidStickerItem("Mũ tốt nghiệp", "cap", "Lễ hội")
+        AndroidStickerItem("Cake", "cake", "Birthday"),
+        AndroidStickerItem("Balloon", "balloon", "Birthday"),
+        AndroidStickerItem("Gift Box", "gift", "Birthday"),
+        AndroidStickerItem("Crown", "crown", "Birthday"),
+        AndroidStickerItem("Cocktail", "wine", "Party & Drinks"),
+        AndroidStickerItem("Sparkles", "sparkle", "Party & Drinks"),
+        AndroidStickerItem("Flame", "flame", "Party & Drinks"),
+        AndroidStickerItem("Music Note", "music", "Music"),
+        AndroidStickerItem("Headphones", "headphones", "Music"),
+        AndroidStickerItem("Heart", "heart", "Love"),
+        AndroidStickerItem("Star", "star", "Love"),
+        AndroidStickerItem("Sun", "sun", "Love"),
+        AndroidStickerItem("Moon", "moon", "Love"),
+        AndroidStickerItem("Graduation Cap", "cap", "Festive")
     )
 
-    val filtered = if (selectedCategory == "Tất cả") stickers else stickers.filter { it.category == selectedCategory }
+    val filtered = if (selectedCategory == "All") stickers else stickers.filter { it.category == selectedCategory }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -267,7 +267,7 @@ fun StickerPickerBottomSheet(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Text(
-                text = "Thư viện Sticker",
+                text = "Sticker Library",
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color.White
@@ -362,7 +362,7 @@ fun BackgroundPickerBottomSheet(
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             Text(
-                text = "Chọn nền Gradient",
+                text = "Choose Gradient Background",
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color.White
@@ -406,7 +406,7 @@ fun LayerManagementBottomSheet(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text(
-                text = "Quản lý các lớp (Layers)",
+                text = "Manage Layers",
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color.White

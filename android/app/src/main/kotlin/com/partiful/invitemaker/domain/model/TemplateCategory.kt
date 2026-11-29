@@ -4,16 +4,16 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 enum class TemplateCategory(val displayName: String) {
-    ALL("Tất cả"),
-    BIRTHDAY("Sinh nhật"),
-    WEDDING("Tiệc cưới"),
-    GRADUATION("Tốt nghiệp"),
+    ALL("All"),
+    BIRTHDAY("Birthday"),
+    WEDDING("Wedding"),
+    GRADUATION("Graduation"),
     HALLOWEEN("Halloween"),
-    CHRISTMAS("Giáng sinh"),
-    NEW_YEAR("Năm mới"),
-    MUSIC("Âm nhạc"),
-    OUTDOOR("Ngoài trời"),
-    FRIENDS("Họp mặt bạn bè"),
-    GRAND_OPENING("Khai trương"),
-    PRIVATE_PARTY("Tiệc riêng tư")
+    CHRISTMAS("Christmas"),
+    NEW_YEAR("New Year"),
+    MUSIC("Music"),
+    OUTDOOR("Outdoor"),
+    FRIENDS("Friends Meetup"),
+    GRAND_OPENING("Grand Opening"),
+    PRIVATE_PARTY("Private Party")
 }

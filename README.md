@@ -1,54 +1,54 @@
 # Partiful Party Invite & Poster Maker (Native iOS & Native Android)
 
-Dự án phát triển ứng dụng di động Native riêng biệt cho cả hai nền tảng iOS (Swift + SwiftUI) và Android (Kotlin + Jetpack Compose) theo phong cách thiết kế hiện đại của Partiful.
+A dual-platform native mobile application built separately for iOS (Swift + SwiftUI) and Android (Kotlin + Jetpack Compose), featuring a modern Partiful-inspired design aesthetic.
 
 ---
 
-## 1. Tổng quan Kiến trúc
+## 1. Architecture Overview
 
 ```
 partiful-party-invite-maker/
-├── ios/                 # Source code Native iOS (Swift, SwiftUI, MVVM, PhotosUI, EventKit, PDFKit)
-├── android/             # Source code Native Android (Kotlin, Jetpack Compose, MVVM, Photo Picker, Calendar)
+├── ios/                 # Native iOS source code (Swift, SwiftUI, MVVM, PhotosUI, EventKit, PDFKit)
+├── android/             # Native Android source code (Kotlin, Jetpack Compose, MVVM, Photo Picker, Calendar)
 └── README.md
 ```
 
-## 2. Ba Nhóm Chức Năng Cốt Lõi Đã Hoàn Thành
+## 2. Three Core Feature Modules
 
-### Module 1: Thiết kế thiệp / Poster tiệc
-- **11 Danh mục mẫu thiệp phong phú:** Sinh nhật (Birthday), Tiệc cưới (Wedding), Tốt nghiệp (Graduation), Halloween, Giáng sinh (Christmas), Năm mới (New Year), Âm nhạc (Music), Ngoài trời (Outdoor), Họp mặt bạn bè (Friends), Khai trương (Grand Opening), Tiệc riêng tư (Private Party).
-- **Chỉnh sửa hình ảnh:** Chọn ảnh từ thư viện (PhotosUI / Photo Picker), thay đổi kích thước, phóng to, thu nhỏ, xoay, di chuyển, bộ lọc màu (Neon, Vintage, B&W, Normal), điều chỉnh độ sáng, độ tương phản, độ bão hòa, blur, vignette.
-- **Chỉnh sửa văn bản (Typography):** Thêm nhiều layer text, chỉnh sửa nội dung, mẫu câu có sẵn ("YOU ARE INVITED", "HAPPY BIRTHDAY", "LET'S PARTY", "SAVE THE DATE"...), đổi font, cỡ chữ, bảng màu neon, căn chỉnh lề (trái, giữa, phải), in đậm/nghiêng, khoảng cách chữ (tracking), bóng chữ.
-- **Sticker & Hiệu ứng:** Thư viện sticker đa dạng (Bánh kem, bóng bay, ly rượu, pháo hoa, nốt nhạc, ngôi sao, trái tim, mũ tốt nghiệp...), điều chỉnh kích thước, xoay, hiệu ứng phát sáng neon (glow effect).
-- **Công cụ Editor đa lớp:** Hệ thống Layer z-index, Undo / Redo theo mẫu Memento (lưu tới 30 trạng thái), nhân bản layer, đưa lên trước/xuống sau, khóa layer, tự động lưu bản nháp và khôi phục khi mở lại app.
+### Module 1: Party Invitation & Poster Designer
+- **11 Curated Template Categories:** Birthday, Wedding, Graduation, Halloween, Christmas, New Year, Music, Outdoor, Friends Meetup, Grand Opening, and Private Party.
+- **Image Editing:** Pick photos from the gallery (PhotosUI / Android Photo Picker), resize, scale, rotate, reposition, apply color filter presets (Neon, Vintage, B&W, Normal), and adjust brightness, contrast, saturation, blur, and vignette.
+- **Typography & Text Editing:** Add multiple text layers, edit text content, pick from preset phrases ("YOU ARE INVITED", "HAPPY BIRTHDAY", "LET'S PARTY", "SAVE THE DATE", etc.), customize font size, neon color palette, alignment (left, center, right), bold/italic styling, letter spacing (tracking), and drop shadows.
+- **Stickers & Effects:** Rich sticker library (cake, balloon, cocktail, sparkles, music note, star, heart, graduation cap, and more) with resizing, rotation, and neon glow effects.
+- **Multi-Layer Editor Tools:** Z-index layer management, Memento-based Undo/Redo (up to 30 states), layer duplication, bring forward / send backward ordering, layer locking, automatic draft saving, and state restoration on relaunch.
 
-### Module 2: Xuất và Chia sẻ thiệp
-- **Xuất ảnh:** Hỗ trợ PNG (lossless không nén) và JPG (với thanh trượt chất lượng nén 60-100%). Cho phép chọn độ phân giải 1x (Chuẩn 1080p), 2x (HD 4K sắc nét), 3x (Chất lượng in ấn 300 DPI). Giữ đúng bố cục, không mất font, không lệch vị trí text, không mất sticker, ẩn hoàn toàn các thanh công cụ editor khi render.
-- **Xuất PDF:** Xuất thiệp thành file PDF vector chuẩn in ấn (300 DPI), giữ nguyên tỷ lệ khung hình.
-- **Chia sẻ thủ công:** Mở bảng chia sẻ Native của hệ điều hành (UIActivityViewController trên iOS, Sharesheet Intent trên Android) để gửi trực tiếp qua Zalo, Messenger, SMS, Email...
+### Module 2: Export & Share Invitations
+- **Image Export:** Supports lossless PNG and compressed JPG (with 60–100% quality slider). Resolution options include 1x (Standard 1080p), 2x (Sharp 4K HD), and 3x (Print quality 300 DPI). Preserves exact layout, typography, text placement, and stickers while hiding all editor chrome during offscreen rendering.
+- **PDF Export:** Exports print-ready vector-framed PDF documents (300 DPI) while preserving aspect ratio.
+- **Native Sharing:** Opens the OS native share sheet (`UIActivityViewController` on iOS, Android Sharesheet Intent on Android) to share directly via messaging apps, SMS, Email, and social media.
 
-### Module 3: Lưu sự kiện vào lịch cá nhân
-- **Thông tin sự kiện:** Tên sự kiện, địa điểm, mô tả, ngày giờ bắt đầu, ngày giờ kết thúc, ghi chú thêm.
-- **iOS:** Tích hợp `EventKit` (`EKEventStore`), lưu vào Apple Calendar và tạo lời nhắc trong Apple Reminders.
-- **Android:** Tích hợp `CalendarContract.Events` qua Intent an toàn hoặc Calendar Provider, hỗ trợ thông báo nhắc nhở trước giờ tiệc.
-- **Xử lý quyền hệ điều hành:** Kiểm tra quyền, thông báo rõ ràng khi bị từ chối, chuyển hướng màn hình xác nhận trực quan.
+### Module 3: Personal Calendar Integration
+- **Event Details:** Event title, location, description, start date & time, end date & time, and additional notes.
+- **iOS:** Integrates with `EventKit` (`EKEventStore`) to save events directly to Apple Calendar and create reminders in Apple Reminders.
+- **Android:** Integrates with `CalendarContract.Events` via safe Calendar Intent or Calendar Provider with pre-event reminder support.
+- **OS Permission Handling:** Checks permission status, provides clear messaging when denied, and transitions to a visual confirmation screen upon completion.
 
-## 3. Bản đồ 18 Màn hình hoàn chỉnh
+## 3. Complete 18-Screen Map
 1. Splash Screen
 2. Onboarding Screen (3 slides)
 3. Home Screen
-4. Thư viện mẫu thiệp (Templates Library)
-5. Chi tiết mẫu thiệp (Template Detail)
-6. Photo Picker (Chọn ảnh)
-7. Trình chỉnh sửa thiệp (Card Editor Workspace)
-8. Công cụ chỉnh sửa văn bản (Text Editor Bottom Sheet)
-9. Thư viện sticker (Sticker Picker Bottom Sheet)
-10. Bộ lọc và hiệu ứng (Filter Adjustment Sheet)
-11. Màn hình xem trước thiệp sạch (Preview Screen)
-12. Màn hình xuất ảnh PNG/JPG (Export Options)
-13. Màn hình xuất PDF (PDF Export)
-14. Màn hình chia sẻ (Native Sharesheet)
-15. Màn hình nhập thông tin sự kiện (Event Details Form)
-16. Màn hình xác nhận thêm lịch (Calendar Confirmation)
-17. Màn hình quản lý bản thiết kế đã lưu (Saved Projects / Drafts)
-18. Settings (Cài đặt)
+4. Templates Library
+5. Template Detail
+6. Photo Picker
+7. Card Editor Workspace
+8. Text Editor Bottom Sheet
+9. Sticker Picker Bottom Sheet
+10. Filter Adjustment Sheet
+11. Clean Card Preview Screen
+12. PNG/JPG Export Options
+13. PDF Export
+14. Native Share Sheet
+15. Event Details Form
+16. Calendar Confirmation Screen
+17. Saved Projects / Drafts Manager
+18. Settings

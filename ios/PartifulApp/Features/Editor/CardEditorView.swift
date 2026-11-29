@@ -86,7 +86,7 @@ public struct CardEditorView: View {
                     LayerManagementSheet(viewModel: viewModel)
                 case .photoPicker:
                     PhotosPicker(selection: $selectedPhotoItem, matching: .images) {
-                        Text("Mở thư viện ảnh")
+                        Text("Open Photo Library")
                     }
                 case .background:
                     backgroundPickerSheet
@@ -102,7 +102,7 @@ public struct CardEditorView: View {
                     #endif
                 }
             }
-            .alert("Bản thiết kế đã lưu!", isPresented: $showSaveAlert) {
+            .alert("Design Saved!", isPresented: $showSaveAlert) {
                 Button("OK", role: .cancel) {}
             }
         }
@@ -160,7 +160,7 @@ public struct CardEditorView: View {
                 
                 Button(action: { navigateToPreview = true }) {
                     HStack(spacing: 6) {
-                        Text("Xem trước")
+                        Text("Preview")
                             .font(AppTypography.caption)
                         Image(systemName: "eye.fill")
                             .font(.system(size: 14))
@@ -183,7 +183,7 @@ public struct CardEditorView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 20) {
-                    Text("Chọn màu nền gradient")
+                    Text("Choose Gradient Background")
                         .font(AppTypography.bodyBold)
                         .foregroundColor(.white)
                     
@@ -220,11 +220,11 @@ public struct CardEditorView: View {
                 .padding()
             }
             .background(AppTheme.backgroundDark)
-            .navigationTitle("Nền thiệp")
+            .navigationTitle("Card Background")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Đóng") { viewModel.activeSheet = nil }
+                    Button("Close") { viewModel.activeSheet = nil }
                 }
             }
         }

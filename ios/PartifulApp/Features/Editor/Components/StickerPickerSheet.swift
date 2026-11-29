@@ -11,44 +11,44 @@ public struct StickerPickerSheet: View {
     @ObservedObject var viewModel: CardEditorViewModel
     @Environment(\.dismiss) private var dismiss
     
-    @State private var selectedCategory: String = "Tất cả"
+    @State private var selectedCategory: String = "All"
     
-    let categories = ["Tất cả", "Sinh nhật", "Tiệc & Rượu", "Âm nhạc", "Tình yêu", "Lễ hội"]
+    let categories = ["All", "Birthday", "Party & Drinks", "Music", "Love", "Festive"]
     
     let stickers: [StickerItem] = [
-        // Sinh nhật
-        StickerItem(name: "Bánh kem", symbol: "birthday.cake.fill", category: "Sinh nhật"),
-        StickerItem(name: "Bóng bay", symbol: "balloon.fill", category: "Sinh nhật"),
-        StickerItem(name: "Hộp quà", symbol: "gift.fill", category: "Sinh nhật"),
-        StickerItem(name: "Vương miện", symbol: "crown.fill", category: "Sinh nhật"),
+        // Birthday
+        StickerItem(name: "Cake", symbol: "birthday.cake.fill", category: "Birthday"),
+        StickerItem(name: "Balloon", symbol: "balloon.fill", category: "Birthday"),
+        StickerItem(name: "Gift Box", symbol: "gift.fill", category: "Birthday"),
+        StickerItem(name: "Crown", symbol: "crown.fill", category: "Birthday"),
         
-        // Tiệc & Rượu
-        StickerItem(name: "Ly cocktail", symbol: "wineglass.fill", category: "Tiệc & Rượu"),
-        StickerItem(name: "Bia", symbol: "mug.fill", category: "Tiệc & Rượu"),
-        StickerItem(name: "Pháo hoa", symbol: "sparkles", category: "Tiệc & Rượu"),
-        StickerItem(name: "Lửa trại", symbol: "flame.fill", category: "Tiệc & Rượu"),
+        // Party & Drinks
+        StickerItem(name: "Cocktail", symbol: "wineglass.fill", category: "Party & Drinks"),
+        StickerItem(name: "Beer", symbol: "mug.fill", category: "Party & Drinks"),
+        StickerItem(name: "Sparkles", symbol: "sparkles", category: "Party & Drinks"),
+        StickerItem(name: "Flame", symbol: "flame.fill", category: "Party & Drinks"),
         
-        // Âm nhạc
-        StickerItem(name: "Nốt nhạc", symbol: "music.note", category: "Âm nhạc"),
-        StickerItem(name: "Tai nghe", symbol: "headphones", category: "Âm nhạc"),
-        StickerItem(name: "Guitar", symbol: "guitars.fill", category: "Âm nhạc"),
-        StickerItem(name: "Loa", symbol: "speaker.wave.3.fill", category: "Âm nhạc"),
+        // Music
+        StickerItem(name: "Music Note", symbol: "music.note", category: "Music"),
+        StickerItem(name: "Headphones", symbol: "headphones", category: "Music"),
+        StickerItem(name: "Guitar", symbol: "guitars.fill", category: "Music"),
+        StickerItem(name: "Speaker", symbol: "speaker.wave.3.fill", category: "Music"),
         
-        // Tình yêu & Ngôi sao
-        StickerItem(name: "Trái tim", symbol: "heart.fill", category: "Tình yêu"),
-        StickerItem(name: "Ngôi sao", symbol: "star.fill", category: "Tình yêu"),
-        StickerItem(name: "Mặt trăng", symbol: "moon.stars.fill", category: "Tình yêu"),
-        StickerItem(name: "Mặt trời", symbol: "sun.max.fill", category: "Tình yêu"),
+        // Love & Stars
+        StickerItem(name: "Heart", symbol: "heart.fill", category: "Love"),
+        StickerItem(name: "Star", symbol: "star.fill", category: "Love"),
+        StickerItem(name: "Moon", symbol: "moon.stars.fill", category: "Love"),
+        StickerItem(name: "Sun", symbol: "sun.max.fill", category: "Love"),
         
-        // Lễ hội
-        StickerItem(name: "Mũ cử nhân", symbol: "graduationcap.fill", category: "Lễ hội"),
-        StickerItem(name: "Bông tuyết", symbol: "snowflake", category: "Lễ hội"),
-        StickerItem(name: "Cờ tiệc", symbol: "flag.fill", category: "Lễ hội"),
-        StickerItem(name: "Chuông", symbol: "bell.fill", category: "Lễ hội")
+        // Festive
+        StickerItem(name: "Grad Cap", symbol: "graduationcap.fill", category: "Festive"),
+        StickerItem(name: "Snowflake", symbol: "snowflake", category: "Festive"),
+        StickerItem(name: "Party Flag", symbol: "flag.fill", category: "Festive"),
+        StickerItem(name: "Bell", symbol: "bell.fill", category: "Festive")
     ]
     
     var filteredStickers: [StickerItem] {
-        if selectedCategory == "Tất cả" {
+        if selectedCategory == "All" {
             return stickers
         }
         return stickers.filter { $0.category == selectedCategory }
@@ -110,11 +110,11 @@ public struct StickerPickerSheet: View {
                 }
                 .background(AppTheme.backgroundDark)
             }
-            .navigationTitle("Thư viện Sticker")
+            .navigationTitle("Sticker Library")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Đóng") { dismiss() }
+                    Button("Close") { dismiss() }
                 }
             }
         }

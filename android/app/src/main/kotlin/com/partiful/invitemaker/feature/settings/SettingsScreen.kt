@@ -36,7 +36,7 @@ fun SettingsScreen(onBack: () -> Unit) {
         containerColor = AppThemeColors.BackgroundDark,
         topBar = {
             TopAppBar(
-                title = { Text("Cài đặt", color = Color.White) },
+                title = { Text("Settings", color = Color.White) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White)
@@ -57,7 +57,7 @@ fun SettingsScreen(onBack: () -> Unit) {
             // Export preferences
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
-                    text = "Tùy chọn xuất file",
+                    text = "Export Preferences",
                     color = AppThemeColors.BrightViolet,
                     fontWeight = FontWeight.Bold,
                     fontSize = 14.sp
@@ -72,7 +72,7 @@ fun SettingsScreen(onBack: () -> Unit) {
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("Định dạng mặc định", color = Color.White)
+                    Text("Default Format", color = Color.White)
                     Text(defaultFormat, color = AppThemeColors.TextSecondary, fontWeight = FontWeight.Bold)
                 }
 
@@ -85,7 +85,7 @@ fun SettingsScreen(onBack: () -> Unit) {
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("Độ phân giải mặc định", color = Color.White)
+                    Text("Default Resolution", color = Color.White)
                     Text(defaultResolution, color = AppThemeColors.TextSecondary, fontWeight = FontWeight.Bold)
                 }
             }
@@ -93,7 +93,7 @@ fun SettingsScreen(onBack: () -> Unit) {
             // Storage actions
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
-                    text = "Dữ liệu & Bộ nhớ",
+                    text = "Data & Storage",
                     color = AppThemeColors.BrightViolet,
                     fontWeight = FontWeight.Bold,
                     fontSize = 14.sp
@@ -108,10 +108,10 @@ fun SettingsScreen(onBack: () -> Unit) {
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("Xóa bản nháp đang chỉnh sửa", color = Color.Red)
+                    Text("Clear Active Draft", color = Color.Red)
                     IconButton(onClick = {
                         draftStorage.clearDraft()
-                        Toast.makeText(context, "Đã xóa bản nháp!", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "Draft cleared!", Toast.LENGTH_SHORT).show()
                     }) {
                         Icon(Icons.Default.Delete, contentDescription = "Clear", tint = Color.Red)
                     }
@@ -121,7 +121,7 @@ fun SettingsScreen(onBack: () -> Unit) {
             // App Info
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
-                    text = "Thông tin ứng dụng",
+                    text = "App Info",
                     color = AppThemeColors.BrightViolet,
                     fontWeight = FontWeight.Bold,
                     fontSize = 14.sp
@@ -139,21 +139,21 @@ fun SettingsScreen(onBack: () -> Unit) {
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Text("Phiên bản", color = Color.White)
+                        Text("Version", color = Color.White)
                         Text("1.0.0 (Native Kotlin)", color = AppThemeColors.TextSecondary)
                     }
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Text("Giao diện", color = Color.White)
+                        Text("UI Framework", color = Color.White)
                         Text("Jetpack Compose Material 3", color = AppThemeColors.TextSecondary)
                     }
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Text("Bảo mật", color = Color.White)
+                        Text("Privacy", color = Color.White)
                         Text("Offline-first 100%", color = AppThemeColors.EmeraldMint)
                     }
                 }

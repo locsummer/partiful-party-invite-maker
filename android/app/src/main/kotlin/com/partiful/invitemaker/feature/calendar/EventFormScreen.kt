@@ -46,13 +46,13 @@ fun EventFormScreen(
     var reminderMinutes by remember { mutableIntStateOf(initialEvent.reminderMinutesBefore) }
     var isConfirmed by remember { mutableStateOf(false) }
 
-    val dateFormat = remember { SimpleDateFormat("EEE, dd/MM/yyyy HH:mm", Locale.getDefault()) }
+    val dateFormat = remember { SimpleDateFormat("EEE, MMM dd, yyyy HH:mm", Locale.US) }
 
     Scaffold(
         containerColor = AppThemeColors.BackgroundDark,
         topBar = {
             TopAppBar(
-                title = { Text("Lưu sự kiện vào Lịch", color = Color.White) },
+                title = { Text("Save Event to Calendar", color = Color.White) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White)
@@ -82,7 +82,7 @@ fun EventFormScreen(
                 Spacer(modifier = Modifier.height(16.dp))
 
                 Text(
-                    text = "Đã lên lịch thành công!",
+                    text = "Event Scheduled!",
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color.White
@@ -91,7 +91,7 @@ fun EventFormScreen(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
-                    text = "Sự kiện \"$title\" đã được đồng bộ vào ứng dụng Lịch trên điện thoại.",
+                    text = "The event \"$title\" has been synced to your device's Calendar app.",
                     fontSize = 15.sp,
                     color = AppThemeColors.TextSecondary,
                     modifier = Modifier.padding(horizontal = 24.dp)
@@ -100,7 +100,7 @@ fun EventFormScreen(
                 Spacer(modifier = Modifier.height(24.dp))
 
                 NeonButton(
-                    title = "Hoàn tất",
+                    title = "Done",
                     icon = Icons.Default.EventAvailable,
                     gradient = AppThemeColors.PartyGradient,
                     onButtonClick = onBack,
@@ -120,7 +120,7 @@ fun EventFormScreen(
                 OutlinedTextField(
                     value = title,
                     onValueChange = { title = it },
-                    label = { Text("Tên sự kiện / Bữa tiệc") },
+                    label = { Text("Event / Party Name") },
                     modifier = Modifier.fillMaxWidth(),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedTextColor = Color.White,
@@ -133,7 +133,7 @@ fun EventFormScreen(
                 OutlinedTextField(
                     value = location,
                     onValueChange = { location = it },
-                    label = { Text("Địa điểm tổ chức") },
+                    label = { Text("Location") },
                     modifier = Modifier.fillMaxWidth(),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedTextColor = Color.White,
@@ -146,7 +146,7 @@ fun EventFormScreen(
                 OutlinedTextField(
                     value = description,
                     onValueChange = { description = it },
-                    label = { Text("Mô tả bữa tiệc") },
+                    label = { Text("Party Description") },
                     modifier = Modifier.fillMaxWidth(),
                     minLines = 2,
                     colors = OutlinedTextFieldDefaults.colors(
@@ -160,7 +160,7 @@ fun EventFormScreen(
                 // Date/Time display
                 GlassCard(modifier = Modifier.fillMaxWidth()) {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text("Thời gian bắt đầu:", color = AppThemeColors.TextSecondary, fontSize = 12.sp)
+                        Text("Start Time:", color = AppThemeColors.TextSecondary, fontSize = 12.sp)
                         Text(
                             dateFormat.format(Date(initialEvent.startTimestamp)),
                             color = Color.White,
@@ -168,7 +168,7 @@ fun EventFormScreen(
                             fontSize = 16.sp
                         )
                         Spacer(modifier = Modifier.height(4.dp))
-                        Text("Thời gian kết thúc:", color = AppThemeColors.TextSecondary, fontSize = 12.sp)
+                        Text("End Time:", color = AppThemeColors.TextSecondary, fontSize = 12.sp)
                         Text(
                             dateFormat.format(Date(initialEvent.endTimestamp)),
                             color = Color.White,
@@ -188,7 +188,7 @@ fun EventFormScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("Thông báo nhắc nhở trước giờ tiệc", color = Color.White, fontSize = 14.sp)
+                    Text("Reminder before event starts", color = Color.White, fontSize = 14.sp)
                     Switch(
                         checked = hasReminder,
                         onCheckedChange = { hasReminder = it },
@@ -202,7 +202,7 @@ fun EventFormScreen(
                 OutlinedTextField(
                     value = notes,
                     onValueChange = { notes = it },
-                    label = { Text("Ghi chú bổ sung (Dress code, mang đồ uống...)") },
+                    label = { Text("Additional Notes (Dress code, BYOB...)") },
                     modifier = Modifier.fillMaxWidth(),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedTextColor = Color.White,
@@ -215,7 +215,7 @@ fun EventFormScreen(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 NeonButton(
-                    title = "Lưu vào Lịch Android",
+                    title = "Save to Android Calendar",
                     icon = Icons.Default.EventAvailable,
                     gradient = AppThemeColors.PartyGradient,
                     onButtonClick = {
@@ -231,7 +231,7 @@ fun EventFormScreen(
                         if (success) {
                             isConfirmed = true
                         } else {
-                            Toast.makeText(context, "Không thể mở ứng dụng Lịch trên thiết bị.", Toast.LENGTH_LONG).show()
+                            Toast.makeText(context, "Unable to open Calendar app on this device.", Toast.LENGTH_LONG).show()
                         }
                     },
                     modifier = Modifier.fillMaxWidth()

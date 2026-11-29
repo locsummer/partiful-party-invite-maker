@@ -1,18 +1,18 @@
 import Foundation
 
 public enum TemplateCategory: String, Codable, CaseIterable, Identifiable {
-    case all = "Tất cả"
-    case birthday = "Sinh nhật"
-    case wedding = "Tiệc cưới"
-    case graduation = "Tốt nghiệp"
+    case all = "All"
+    case birthday = "Birthday"
+    case wedding = "Wedding"
+    case graduation = "Graduation"
     case halloween = "Halloween"
-    case christmas = "Giáng sinh"
-    case newYear = "Năm mới"
-    case music = "Âm nhạc"
-    case outdoor = "Ngoài trời"
-    case friends = "Họp mặt bạn bè"
-    case grandOpening = "Khai trương"
-    case privateParty = "Tiệc riêng tư"
+    case christmas = "Christmas"
+    case newYear = "New Year"
+    case music = "Music"
+    case outdoor = "Outdoor"
+    case friends = "Friends Meetup"
+    case grandOpening = "Grand Opening"
+    case privateParty = "Private Party"
     
     public var id: String { self.rawValue }
     

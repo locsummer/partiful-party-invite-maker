@@ -37,7 +37,7 @@ public struct CardPreviewView: View {
                 VStack(spacing: 12) {
                     HStack(spacing: 12) {
                         NeonButton(
-                            title: "Xuất file",
+                            title: "Export",
                             icon: "square.and.arrow.up",
                             gradient: AppTheme.partyGradient,
                             height: 48
@@ -46,7 +46,7 @@ public struct CardPreviewView: View {
                         }
                         
                         NeonButton(
-                            title: "Lưu vào Lịch",
+                            title: "Save to Calendar",
                             icon: "calendar.badge.plus",
                             gradient: LinearGradient(colors: [AppTheme.emeraldMint, AppTheme.cyanVibe], startPoint: .leading, endPoint: .trailing),
                             height: 48
@@ -55,7 +55,7 @@ public struct CardPreviewView: View {
                         }
                     }
                     
-                    Button("Tiếp tục chỉnh sửa") {
+                    Button("Continue Editing") {
                         dismiss()
                     }
                     .font(AppTypography.body)
@@ -66,7 +66,7 @@ public struct CardPreviewView: View {
                 .padding(.bottom, 16)
             }
         }
-        .navigationTitle("Xem trước thiệp")
+        .navigationTitle("Invitation Preview")
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $showExportSheet) {
             ExportOptionsView(cardDesign: cardDesign)

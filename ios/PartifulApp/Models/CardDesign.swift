@@ -23,7 +23,7 @@ public struct CardDesign: Identifiable, Codable, Equatable {
     
     public init(
         id: UUID = UUID(),
-        title: String = "Thiệp mời mới",
+        title: String = "New Invitation",
         canvasWidth: Double = 1080.0,
         canvasHeight: Double = 1920.0,
         backgroundColorHex: String = "#0F0E17",

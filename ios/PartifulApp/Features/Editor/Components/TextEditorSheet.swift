@@ -37,11 +37,11 @@ public struct TextEditorSheet: View {
                 VStack(spacing: 20) {
                     // Text Input Field
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Nội dung văn bản")
+                        Text("Text Content")
                             .font(AppTypography.caption)
                             .foregroundColor(AppTheme.textSecondary)
                         
-                        TextField("Nhập chữ...", text: $textContent, axis: .vertical)
+                        TextField("Enter text...", text: $textContent, axis: .vertical)
                             .lineLimit(3)
                             .font(.system(size: 18, weight: .semibold))
                             .padding()
@@ -52,7 +52,7 @@ public struct TextEditorSheet: View {
                     
                     // Presets Carousel
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Mẫu câu có sẵn")
+                        Text("Preset Phrases")
                             .font(AppTypography.caption)
                             .foregroundColor(AppTheme.textSecondary)
                         
@@ -75,7 +75,7 @@ public struct TextEditorSheet: View {
                     
                     // Color Palette
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Màu chữ")
+                        Text("Text Color")
                             .font(AppTypography.caption)
                             .foregroundColor(AppTheme.textSecondary)
                         
@@ -99,7 +99,7 @@ public struct TextEditorSheet: View {
                     // Font Size Slider
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
-                            Text("Cỡ chữ")
+                            Text("Font Size")
                             Spacer()
                             Text("\(Int(fontSize)) pt")
                         }
@@ -144,7 +144,7 @@ public struct TextEditorSheet: View {
                     // Letter Spacing Slider
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
-                            Text("Khoảng cách chữ")
+                            Text("Letter Spacing")
                             Spacer()
                             Text(String(format: "%.1f", letterSpacing))
                         }
@@ -158,14 +158,14 @@ public struct TextEditorSheet: View {
                 .padding()
             }
             .background(AppTheme.backgroundDark)
-            .navigationTitle("Chỉnh sửa văn bản")
+            .navigationTitle("Edit Text")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Đóng") { dismiss() }
+                    Button("Close") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Áp dụng") {
+                    Button("Apply") {
                         applyChanges()
                         dismiss()
                     }

@@ -31,7 +31,7 @@ fun CardPreviewScreen(
         containerColor = AppThemeColors.BackgroundDark,
         topBar = {
             TopAppBar(
-                title = { Text("Xem trước thiệp", color = Color.White) },
+                title = { Text("Invitation Preview", color = Color.White) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White)
@@ -78,7 +78,7 @@ fun CardPreviewScreen(
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     NeonButton(
-                        title = "Xuất & Chia sẻ",
+                        title = "Export & Share",
                         icon = Icons.Default.IosShare,
                         gradient = AppThemeColors.PartyGradient,
                         onButtonClick = onNavigateToExport,
@@ -86,7 +86,7 @@ fun CardPreviewScreen(
                     )
 
                     NeonButton(
-                        title = "Lưu vào Lịch",
+                        title = "Save to Calendar",
                         icon = Icons.Default.CalendarMonth,
                         gradient = AppThemeColors.MintGradient,
                         onButtonClick = onNavigateToCalendar,
@@ -98,7 +98,7 @@ fun CardPreviewScreen(
                     onClick = onBack,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Tiếp tục chỉnh sửa", color = AppThemeColors.TextSecondary)
+                    Text("Continue Editing", color = AppThemeColors.TextSecondary)
                 }
             }
         }

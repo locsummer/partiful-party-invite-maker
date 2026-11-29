@@ -13,12 +13,12 @@ public struct BottomToolbarView: View {
             
             // Primary Creation Tools
             HStack(spacing: 16) {
-                toolButton(title: "Văn bản", icon: "textformat", sheet: .text)
-                toolButton(title: "Ảnh", icon: "photo.badge.plus", sheet: .photoPicker)
+                toolButton(title: "Text", icon: "textformat", sheet: .text)
+                toolButton(title: "Photo", icon: "photo.badge.plus", sheet: .photoPicker)
                 toolButton(title: "Sticker", icon: "sparkles", sheet: .stickers)
-                toolButton(title: "Hiệu ứng", icon: "slider.horizontal.3", sheet: .filters)
-                toolButton(title: "Nền", icon: "paintpalette.fill", sheet: .background)
-                toolButton(title: "Lớp", icon: "square.3.layers.3d", sheet: .layers)
+                toolButton(title: "Filters", icon: "slider.horizontal.3", sheet: .filters)
+                toolButton(title: "Backdrop", icon: "paintpalette.fill", sheet: .background)
+                toolButton(title: "Layers", icon: "square.3.layers.3d", sheet: .layers)
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 10)
@@ -37,7 +37,7 @@ public struct BottomToolbarView: View {
     private func quickLayerActionBar(layer: CanvasLayer) -> some View {
         HStack(spacing: 18) {
             Button(action: { viewModel.duplicateSelectedLayer() }) {
-                Label("Nhân bản", systemImage: "plus.square.on.square")
+                Label("Duplicate", systemImage: "plus.square.on.square")
             }
             Divider().frame(height: 18)
             Button(action: { viewModel.bringForward() }) {

@@ -16,11 +16,11 @@ class CardDesignModelTest {
     @Test
     fun testCardDesignInitialization() {
         val design = CardDesign(
-            title = "Sinh nhật 25 tuổi",
+            title = "25th Birthday",
             canvasWidth = 1080f,
             canvasHeight = 1920f
         )
-        assertEquals("Sinh nhật 25 tuổi", design.title)
+        assertEquals("25th Birthday", design.title)
         assertEquals(1080f / 1920f, design.aspectRatio, 0.001f)
         assertTrue(design.layers.isEmpty())
         assertTrue(design.isDraft)

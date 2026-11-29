@@ -38,13 +38,13 @@ fun SavedProjectsScreen(
     val context = LocalContext.current
     val draftStorage = remember { DraftStorageService(context) }
     var projects by remember { mutableStateOf(draftStorage.getAllProjects()) }
-    val dateFormat = remember { SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault()) }
+    val dateFormat = remember { SimpleDateFormat("MMM dd, yyyy HH:mm", Locale.US) }
 
     Scaffold(
         containerColor = AppThemeColors.BackgroundDark,
         topBar = {
             TopAppBar(
-                title = { Text("Bản thiết kế đã lưu", color = Color.White) },
+                title = { Text("Saved Designs", color = Color.White) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White)
@@ -71,14 +71,14 @@ fun SavedProjectsScreen(
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 Text(
-                    text = "Chưa có bản thiết kế nào",
+                    text = "No Saved Designs Yet",
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color.White
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Các bản nháp bạn đã lưu trong editor sẽ xuất hiện ở đây.",
+                    text = "Drafts you save in the editor will appear here.",
                     fontSize = 14.sp,
                     color = AppThemeColors.TextSecondary
                 )

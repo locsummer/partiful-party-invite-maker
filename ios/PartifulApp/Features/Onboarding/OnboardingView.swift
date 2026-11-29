@@ -14,20 +14,20 @@ public struct OnboardingView: View {
     
     let slides: [OnboardingSlide] = [
         OnboardingSlide(
-            title: "Thiết kế thiệp tiệc\nđẳng cấp & độc đáo",
-            description: "Hơn 11 danh mục mẫu thiệp sinh nhật, đám cưới, lễ hội, âm nhạc và tiệc ngoài trời được thiết kế sẵn theo chuẩn visual Partiful hiện đại.",
+            title: "Design Party Invites\nBold & Unique",
+            description: "Over 11 curated categories for birthdays, weddings, holidays, music, and outdoor parties styled with modern Partiful aesthetics.",
             iconName: "wand.and.stars",
             gradient: AppTheme.partyGradient
         ),
         OnboardingSlide(
-            title: "Trình chỉnh sửa\nđa lớp chuyên nghiệp",
-            description: "Thêm ảnh cá nhân, chỉnh sửa typography với hiệu ứng neon glow, sticker sôi động và bộ lọc màu nghệ thuật trực tiếp trên điện thoại.",
+            title: "Professional\nMulti-Layer Editor",
+            description: "Add personal photos, style typography with neon glow effects, vibrant stickers, and artistic color filters right on your phone.",
             iconName: "square.3.layers.3d.down.right",
             gradient: LinearGradient(colors: [AppTheme.brightViolet, AppTheme.cyanVibe], startPoint: .topLeading, endPoint: .bottomTrailing)
         ),
         OnboardingSlide(
-            title: "Xuất file sắc nét &\nĐồng bộ Lịch 1 chạm",
-            description: "Xuất ảnh PNG, JPG chất lượng cao hoặc file PDF in ấn. Chia sẻ nhanh qua Zalo, Messenger và lưu trực tiếp sự kiện vào Apple Calendar.",
+            title: "Crisp Exports &\n1-Tap Calendar Sync",
+            description: "Export high-resolution PNG, JPG, or print-ready PDF files. Share instantly via social apps and save events directly to Apple Calendar.",
             iconName: "calendar.badge.clock",
             gradient: LinearGradient(colors: [AppTheme.emeraldMint, AppTheme.amberGlow], startPoint: .topLeading, endPoint: .bottomTrailing)
         )
@@ -41,7 +41,7 @@ public struct OnboardingView: View {
             VStack {
                 HStack {
                     Spacer()
-                    Button("Bỏ qua") {
+                    Button("Skip") {
                         onComplete()
                     }
                     .font(AppTypography.caption)
@@ -88,7 +88,7 @@ public struct OnboardingView: View {
                 .tabViewStyle(.page(indexDisplayMode: .always))
                 
                 NeonButton(
-                    title: currentStep == slides.count - 1 ? "Bắt đầu sáng tạo" : "Tiếp theo",
+                    title: currentStep == slides.count - 1 ? "Start Creating" : "Next",
                     icon: currentStep == slides.count - 1 ? "sparkles" : "arrow.right",
                     gradient: slides[currentStep].gradient
                 ) {

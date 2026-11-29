@@ -5,12 +5,12 @@ final class CardDesignTests: XCTestCase {
     
     func testCardDesignInitialization() {
         let design = CardDesign(
-            title: "Sinh nhật 25 tuổi",
+            title: "25th Birthday",
             canvasWidth: 1080,
             canvasHeight: 1920
         )
         
-        XCTAssertEqual(design.title, "Sinh nhật 25 tuổi")
+        XCTAssertEqual(design.title, "25th Birthday")
         XCTAssertEqual(design.aspectRatio, 1080.0 / 1920.0, accuracy: 0.001)
         XCTAssertTrue(design.layers.isEmpty)
         XCTAssertTrue(design.isDraft)

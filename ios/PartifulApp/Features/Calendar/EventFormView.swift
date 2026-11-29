@@ -17,40 +17,40 @@ public struct EventFormView: View {
     public var body: some View {
         NavigationStack {
             Form {
-                Section(header: Text("Thông tin bữa tiệc").foregroundColor(AppTheme.brightViolet)) {
-                    TextField("Tên sự kiện", text: $event.title)
+                Section(header: Text("Party Details").foregroundColor(AppTheme.brightViolet)) {
+                    TextField("Event Name", text: $event.title)
                         .foregroundColor(.white)
-                    TextField("Địa điểm tổ chức", text: $event.location)
+                    TextField("Location", text: $event.location)
                         .foregroundColor(.white)
-                    TextField("Mô tả sự kiện", text: $event.eventDescription, axis: .vertical)
+                    TextField("Event Description", text: $event.eventDescription, axis: .vertical)
                         .lineLimit(3)
                         .foregroundColor(.white)
                 }
                 .listRowBackground(AppTheme.surfaceElevated)
                 
-                Section(header: Text("Thời gian").foregroundColor(AppTheme.brightViolet)) {
-                    DatePicker("Bắt đầu", selection: $event.startDate)
+                Section(header: Text("Date & Time").foregroundColor(AppTheme.brightViolet)) {
+                    DatePicker("Starts", selection: $event.startDate)
                         .tint(AppTheme.brightViolet)
-                    DatePicker("Kết thúc", selection: $event.endDate, in: event.startDate...)
+                    DatePicker("Ends", selection: $event.endDate, in: event.startDate...)
                         .tint(AppTheme.brightViolet)
                 }
                 .listRowBackground(AppTheme.surfaceElevated)
                 
-                Section(header: Text("Nhắc nhở & Lịch").foregroundColor(AppTheme.brightViolet)) {
-                    Toggle("Thêm lời nhắc trước giờ tiệc", isOn: $event.hasReminder)
+                Section(header: Text("Reminders & Calendar").foregroundColor(AppTheme.brightViolet)) {
+                    Toggle("Add reminder before event", isOn: $event.hasReminder)
                         .tint(AppTheme.brightViolet)
                     
                     if event.hasReminder {
-                        Picker("Nhắc trước", selection: $event.reminderMinutesBefore) {
-                            Text("15 phút").tag(15)
-                            Text("30 phút").tag(30)
-                            Text("1 giờ").tag(60)
-                            Text("2 giờ").tag(120)
-                            Text("1 ngày").tag(1440)
+                        Picker("Remind Before", selection: $event.reminderMinutesBefore) {
+                            Text("15 minutes").tag(15)
+                            Text("30 minutes").tag(30)
+                            Text("1 hour").tag(60)
+                            Text("2 hours").tag(120)
+                            Text("1 day").tag(1440)
                         }
                     }
                     
-                    TextField("Ghi chú bổ sung (VD: trang phục, đồ uống mang theo)", text: $event.notes, axis: .vertical)
+                    TextField("Additional Notes (e.g., dress code, BYOB)", text: $event.notes, axis: .vertical)
                         .lineLimit(2)
                         .foregroundColor(.white)
                 }
@@ -65,7 +65,7 @@ public struct EventFormView: View {
                                     .tint(.white)
                             } else {
                                 Image(systemName: "calendar.badge.plus")
-                                Text("Lưu vào Apple Calendar")
+                                Text("Save to Apple Calendar")
                                     .fontWeight(.bold)
                             }
                             Spacer()
@@ -77,11 +77,11 @@ public struct EventFormView: View {
             }
             .scrollContentBackground(.hidden)
             .background(AppTheme.backgroundDark)
-            .navigationTitle("Lưu sự kiện vào Lịch")
+            .navigationTitle("Save Event to Calendar")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Hủy") { dismiss() }
+                    Button("Cancel") { dismiss() }
                 }
             }
             .navigationDestination(isPresented: $showConfirmation) {
@@ -89,10 +89,10 @@ public struct EventFormView: View {
                     dismiss()
                 }
             }
-            .alert("Lỗi", isPresented: $showErrorAlert) {
+            .alert("Error", isPresented: $showErrorAlert) {
                 Button("OK", role: .cancel) {}
             } message: {
-                Text(errorMessage ?? "Đã xảy ra lỗi khi thêm vào Lịch.")
+                Text(errorMessage ?? "An error occurred while saving to Calendar.")
             }
         }
     }
@@ -107,7 +107,7 @@ public struct EventFormView: View {
                 }
                 await MainActor.run {
                     isSaving = false
-                    confirmationMessage = "Sự kiện \"\(event.title)\" đã được lên lịch thành công trong Apple Calendar!"
+                    confirmationMessage = "The event \"\(event.title)\" has been successfully scheduled in Apple Calendar!"
                     showConfirmation = true
                 }
             } catch {
@@ -143,7 +143,7 @@ public struct CalendarConfirmationView: View {
                         .foregroundColor(AppTheme.emeraldMint)
                 }
                 
-                Text("Đã thêm vào Lịch!")
+                Text("Added to Calendar!")
                     .font(AppTypography.heroTitle)
                     .foregroundColor(.white)
                 
@@ -172,7 +172,7 @@ public struct CalendarConfirmationView: View {
                 Spacer()
                 
                 NeonButton(
-                    title: "Hoàn tất",
+                    title: "Done",
                     icon: "checkmark",
                     gradient: AppTheme.partyGradient
                 ) {

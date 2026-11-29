@@ -97,7 +97,7 @@ fun TemplateDetailScreen(
                 }
 
                 NeonButton(
-                    title = "Dùng mẫu này để thiết kế",
+                    title = "Use This Template",
                     icon = Icons.Default.Brush,
                     gradient = AppThemeColors.PartyGradient,
                     onButtonClick = onUseTemplate,

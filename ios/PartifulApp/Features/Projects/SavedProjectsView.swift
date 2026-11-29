@@ -21,10 +21,10 @@ public struct SavedProjectsView: View {
                         Image(systemName: "folder.badge.questionmark")
                             .font(.system(size: 64))
                             .foregroundColor(AppTheme.textSecondary)
-                        Text("Chưa có bản thiết kế nào")
+                        Text("No Saved Designs Yet")
                             .font(AppTypography.title2)
                             .foregroundColor(.white)
-                        Text("Các thiệp và bản nháp bạn đã lưu sẽ hiển thị ở đây.")
+                        Text("Your saved invitations and drafts will appear here.")
                             .font(AppTypography.body)
                             .foregroundColor(AppTheme.textSecondary)
                             .multilineTextAlignment(.center)
@@ -85,11 +85,11 @@ public struct SavedProjectsView: View {
                     }
                 }
             }
-            .navigationTitle("Thiết kế đã lưu")
+            .navigationTitle("Saved Designs")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Đóng") { dismiss() }
+                    Button("Close") { dismiss() }
                 }
             }
             .onAppear(perform: loadProjects)
